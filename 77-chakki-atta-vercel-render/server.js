@@ -1,7 +1,9 @@
 const express=require('express'),Database=require('better-sqlite3'),bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken'),crypto=require('crypto'),path=require('path'),fs=require('fs');
-const {PORT=3000,JWT_SECRET,DB_PATH=path.join(__dirname,'data.db'),UPLOAD_DIR=path.join(__dirname,'public/uploads'),ADMIN_EMAIL,ADMIN_PASSWORD,SITE_URL='',SHIPPING_FLAT='0',FREE_ABOVE='0'}=process.env;
+let {PORT=3000,JWT_SECRET,DB_PATH=path.join(__dirname,'data.db'),UPLOAD_DIR=path.join(__dirname,'public/uploads'),ADMIN_EMAIL,ADMIN_PASSWORD,SITE_URL='',SHIPPING_FLAT='0',FREE_ABOVE='0'}=process.env;
 if(!JWT_SECRET){console.error('Set JWT_SECRET');process.exit(1)}
-fs.mkdirSync(UPLOAD_DIR,{recursive:true});
+const canWrite=d=>{try{fs.mkdirSync(d,{recursive:true});fs.accessSync(d,fs.constants.W_OK);return true}catch{return false}};
+if(!canWrite(UPLOAD_DIR)){const fb=path.join(__dirname,'public/uploads');console.warn('WARNING: cannot write to '+UPLOAD_DIR+' (no persistent disk attached?). Using '+fb+' - uploads will be lost on redeploy.');UPLOAD_DIR=fb;fs.mkdirSync(UPLOAD_DIR,{recursive:true})}
+if(!canWrite(path.dirname(DB_PATH))){const fb=path.join(__dirname,'data.db');console.warn('WARNING: cannot write to '+path.dirname(DB_PATH)+'. Using '+fb+' - database will be lost on redeploy.');DB_PATH=fb}
 const db=new Database(DB_PATH);db.pragma('journal_mode=WAL');
 db.exec(`create table if not exists users(id integer primary key,name text,email text unique,phone text,address text,pass text,role text default 'customer');
 create table if not exists categories(id integer primary key,name text unique,slug text);
