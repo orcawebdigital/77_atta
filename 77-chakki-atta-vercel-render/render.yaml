@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: 77-chakki-atta
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - {key: JWT_SECRET, generateValue: true}
+      - {key: DB_PATH, value: /var/data/data.db}
+      - {key: UPLOAD_DIR, value: /var/data/uploads}
+      - {key: ADMIN_EMAIL, sync: false}
+      - {key: ADMIN_PASSWORD, sync: false}
+      - {key: SITE_URL, sync: false}
+      - {key: SHIPPING_FLAT, value: "0"}
+      - {key: FREE_ABOVE, value: "0"}

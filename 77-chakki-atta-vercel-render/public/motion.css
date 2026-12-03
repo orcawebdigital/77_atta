@@ -1,0 +1,142 @@
+/* 77 Chakki Atta motion layer. Transforms, opacity and clip-path only. */
+:root{--ease:cubic-bezier(.2,.7,.1,1);--wipe:cubic-bezier(.77,0,.18,1)}
+
+/* ---------- Preloader (pure CSS, never blocks, self-removes) ---------- */
+#pre{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;pointer-events:none;clip-path:inset(0 0 0 0);animation:pre-wipe .8s var(--wipe) 1s forwards,pre-gone 0s 2.5s forwards}
+#pre img{width:min(38vw,170px);height:auto;animation:pre-in .7s var(--ease) both}
+@keyframes pre-in{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pre-wipe{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes pre-gone{to{visibility:hidden}}
+
+/* ---------- Header: transparent on hero, solid deep red after 60px ---------- */
+header{background:transparent;transition:none}
+header::before{content:"";position:absolute;inset:0;background:var(--deep);z-index:-1;transition:opacity .35s}
+body.home header:not(.solid)::before{opacity:0}
+body.home header{margin-bottom:-64px}
+.bar{position:relative;z-index:2}
+.logo,#mb{position:relative;z-index:3}
+nav a{position:relative}
+nav a.on{border-bottom:0}
+nav a::after,footer a::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a:focus-visible::after,nav a.on::after,footer a:hover::after,footer a:focus-visible::after,.ul:hover::after{transform:scaleX(1)}
+footer a,.ul{position:relative;display:inline-block}
+footer a{opacity:.85}
+
+/* Mobile menu: circular reveal from the menu button */
+@media(max-width:800px){
+  nav{display:flex;position:fixed;inset:0;z-index:1;background:var(--deep);flex-direction:column;align-items:flex-start;justify-content:center;gap:1.2rem;padding:5rem 1.6rem 2rem;visibility:hidden;clip-path:circle(0 at var(--ox,calc(100% - 40px)) var(--oy,60px));transition:clip-path .7s var(--wipe),visibility 0s .7s}
+  nav.open{visibility:visible;clip-path:circle(150vmax at var(--ox,calc(100% - 40px)) var(--oy,60px));transition:clip-path .7s var(--wipe),visibility 0s}
+  nav a{font:800 clamp(1.8rem,8vw,2.6rem)/1.1 'Bricolage Grotesque',sans-serif}
+  nav a::after{height:3px}
+  body.menu{overflow:hidden}
+}
+
+/* ---------- Buttons ---------- */
+.btn{transition:transform .25s var(--ease),filter .25s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.05)}
+.btn:active{transform:translateY(0)}
+.btn[disabled]:hover{transform:none;filter:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:calc(3rem + 64px) 0 5rem;min-height:min(92vh,760px);display:flex;align-items:center}
+.hero>.wrap{position:relative;z-index:1;width:100%}
+.big77{position:absolute;right:-2vw;top:50%;margin:0;transform:translateY(-50%);font:800 clamp(16rem,44vw,40rem)/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:var(--deep);opacity:.55;pointer-events:none;user-select:none;z-index:0}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block}
+.hi{z-index:1}
+.hi .pk{position:absolute;height:88%;will-change:transform}
+.hi .pk img{position:static;height:100%;width:auto;display:block}
+.hi .b1{left:0;top:8%;transform:none}.hi .b2{right:0;top:0;transform:none}
+.hi .b1 img{transform:rotate(-6deg)}.hi .b2 img{transform:rotate(5deg)}
+.hindi{font-size:1.1rem;opacity:.9;margin:0 0 .4rem}
+.cue{position:absolute;left:50%;bottom:1.2rem;width:2px;height:56px;background:rgba(255,255,255,.25);overflow:hidden;z-index:1}
+.cue::after{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(-100%);animation:cue 1.8s var(--wipe) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+@media(prefers-reduced-motion:no-preference){
+  html.js .ln>span{transform:translateY(110%)}
+  html.js .hero [data-h]{opacity:0;transform:translateY(22px)}
+  html.js .hero .hi .pk img{opacity:0;transform:translateY(60px) rotate(0)}
+  html.js .big77{opacity:0}
+  html.js .cue{opacity:0}
+  body.ready .ln>span{animation:ln-up 1s var(--ease) both;animation-delay:calc(var(--i,0)*.13s)}
+  body.ready .hero [data-h]{animation:fade-up .8s var(--ease) both;animation-delay:calc(.35s + var(--i,0)*.1s)}
+  body.ready .big77{animation:big-in 1.4s var(--ease) .1s both}
+  body.ready .hi .b1 img{animation:pk1 1.1s var(--ease) .5s both}
+  body.ready .hi .b2 img{animation:pk2 1.1s var(--ease) .7s both}
+  body.ready .cue{animation:fade-in .8s 1.4s both}
+}
+@keyframes ln-up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes big-in{from{opacity:0;transform:translateY(-46%) scale(.94)}to{opacity:.55;transform:translateY(-50%) scale(1)}}
+@keyframes pk1{from{opacity:0;transform:translateY(60px) rotate(0)}to{opacity:1;transform:rotate(-6deg)}}
+@keyframes pk2{from{opacity:0;transform:translateY(60px) rotate(0)}to{opacity:1;transform:rotate(5deg)}}
+@media(max-width:800px){.hero{padding-top:calc(2rem + 64px);min-height:0}.big77{right:-10vw;top:30%}.cue{display:none}}
+
+/* ---------- Marquee ---------- */
+.mq{background:var(--gold);color:var(--ink);overflow:hidden;padding:.9rem 0;border-block:2px solid var(--ink)}
+.mq-t{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-g{display:flex;flex-shrink:0}
+.mq-g span{font:800 clamp(1.1rem,2.4vw,1.7rem)/1 'Bricolage Grotesque',Hind,sans-serif;white-space:nowrap;padding:0 1.6rem;display:flex;align-items:center;gap:3.2rem}
+.mq-g span::after{content:"77";display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--red);color:#fff;font-size:.8rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Story: words light up on scroll ---------- */
+.story{background:var(--flour);padding:clamp(3.5rem,9vw,7rem) 0}
+.story p{margin:0;max-width:22em;font:800 clamp(1.9rem,4.8vw,3.9rem)/1.12 'Bricolage Grotesque',Hind,sans-serif;letter-spacing:-.02em}
+html.js .story .w{opacity:.16;transition:opacity .35s}
+html.js .story .w.on{opacity:1}
+
+/* ---------- Product rows ---------- */
+.rows{display:grid;gap:clamp(1.5rem,4vw,3rem)}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,4vw,3.5rem);align-items:center}
+.prow:nth-child(even) .pp{order:2}
+.pp{background:var(--pc,var(--red));border-radius:22px;min-height:clamp(300px,38vw,460px);display:grid;place-items:center;padding:1.5rem;position:relative;overflow:hidden;text-decoration:none}
+.pp img{height:clamp(240px,32vw,400px);width:auto;max-width:100%;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35));transition:transform .6s var(--ease)}
+.pp:hover img,.pp:focus-visible img{transform:scale(1.07) rotate(-3deg)}
+.prow:nth-child(even) .pp:hover img{transform:scale(1.07) rotate(3deg)}
+.pt h3{font-size:clamp(1.6rem,3vw,2.5rem)}
+.pt p{margin:.2rem 0 .8rem}
+.pt .pr-price{font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+.pt .wt{display:inline-block;background:var(--gold);border-radius:999px;padding:0 .8rem;font-weight:600;margin-bottom:.8rem}
+@media(max-width:800px){.prow{grid-template-columns:1fr}.prow:nth-child(even) .pp{order:0}}
+@media(prefers-reduced-motion:no-preference){
+  html.js .prow .pp{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--wipe)}
+  html.js .prow:nth-child(even) .pp{clip-path:inset(0 0 0 100%)}
+  html.js .prow .pp img{opacity:0;transform:scale(.85) translateY(30px)}
+  html.js .prow [data-s]{opacity:0;transform:translateY(24px)}
+  html.js .prow.in .pp{clip-path:inset(0 0 0 0)}
+  html.js .prow.in .pp img{opacity:1;transform:none;transition:opacity .8s var(--ease) .5s,transform 1s var(--ease) .5s}
+  html.js .prow.in .pp:hover img{transition:transform .6s var(--ease)}
+  html.js .prow.in [data-s]{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(.35s + var(--i,0)*.1s)}
+  html.js [data-rv]{opacity:0;transform:translateY(28px)}
+  html.js [data-rv].in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*.1s)}
+}
+
+/* ---------- Nutrition (dark green) ---------- */
+.nutri{background:var(--leaf);color:#fff;padding:clamp(3rem,7vw,5.5rem) 0}
+.nutri h2{color:#fff}.nutri .note{color:#fff}
+.nt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0 1rem}
+.nt div{border-top:3px solid var(--gold);padding-top:.7rem}
+.nt b{font:800 clamp(2.4rem,5vw,3.8rem)/1 'Bricolage Grotesque',sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.nt small{font:600 1rem Hind,sans-serif;color:#fff;margin-left:.25rem}
+.nt span{display:block;opacity:.85}
+
+/* Steps: staggered in */
+.steps div{transition:transform .35s var(--ease)}
+
+/* ---------- Reduced motion: everything static and visible ---------- */
+@media(prefers-reduced-motion:reduce){
+  #pre{display:none}
+  .mq-t{animation:none;width:auto;flex-wrap:wrap}.mq-g+.mq-g{display:none}.mq-g{flex-wrap:wrap}
+  .cue::after{animation:none;transform:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  nav{transition:none!important}
+}
+
+/* Hero grid must be allowed to shrink below its content on phones */
+.hero .wrap>div{min-width:0}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hs{max-width:100%}}
